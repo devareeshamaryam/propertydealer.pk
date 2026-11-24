@@ -124,8 +124,12 @@ export class AuthService {
         throw new BadRequestException('Choose your city from the list');
       city = found._id as Types.ObjectId;
     }
+    // One shape for every number: 03xxxxxxxxx.
+    const digits = String(rest.phone ?? '').replace(/\D/g, '');
+    const phone = digits.startsWith('92') ? `0${digits.slice(2)}` : digits;
     const user = new this.userModel({
       ...rest,
+      phone,
       role: 'AGENT',
       ...(city ? { city } : {}),
     });

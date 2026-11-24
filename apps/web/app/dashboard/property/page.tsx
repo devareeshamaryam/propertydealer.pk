@@ -552,7 +552,8 @@ export default function PropertiesPage() {
       const r = await propertyApi.renew(property._id);
       table.patchRow((item) => item._id === property._id, { status: r.status as BackendProperty["status"], expiresAt: r.expiresAt });
       void loadStats();
-      toast.success(r.expiresAt ? "Renewed — live for another month" : "Back on the site");
+      if (r.status === "pending") toast.info("Sent for review", { description: "Something in this listing needs an admin's check before it goes live again." });
+      else toast.success(r.expiresAt ? "Renewed — live for another month" : "Back on the site");
     } catch (err) {
       toast.error("Could not renew", { description: apiErrorMessage(err, "Please try again.") });
     } finally {

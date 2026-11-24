@@ -636,7 +636,13 @@ export default function EditProperty() {
       const successDesc = isDraftSave
         ? "You can publish it later from the dashboard."
         : "Your property has been updated.";
-      toast.success(successMsg, { description: successDesc });
+      // Every save is checked; something that fails goes to the approval queue.
+      const savedStatus = (response as any)?.status ?? (response as any)?.data?.status ?? (response as any)?.property?.status;
+      if (savedStatus === "pending" && !targetStatus && user?.role !== "ADMIN") {
+        toast.info("Sent for review", { description: "Something in this listing needs an admin's check — it goes live once approved." });
+      } else {
+        toast.success(successMsg, { description: successDesc });
+      }
 
       // Redirect to dashboard after a short delay
       setTimeout(() => {

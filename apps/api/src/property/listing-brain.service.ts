@@ -198,7 +198,8 @@ export class ListingBrainService {
    * can only ever make the verdict stricter, never looser — a model having a
    * bad day must not publish something the rules caught.
    */
-  async review(input: BrainInput, ownerId?: string): Promise<BrainVerdict> {
+  /** `excludeId`: the listing being edited — not a duplicate of itself. */
+  async review(input: BrainInput, ownerId?: string, excludeId?: string): Promise<BrainVerdict> {
     const rules = this.scoreByRules(input);
     let score = rules.score;
     const reasons = [...rules.reasons];
@@ -207,7 +208,7 @@ export class ListingBrainService {
     // A listing that is already being held does not need a paid second
     // opinion — it is going to the admin either way.
     if (score < 100 && ownerId) {
-      const duplicate = await this.looksLikeDuplicate(input, ownerId);
+      const duplicate = await this.looksLikeDuplicate(input, ownerId, excludeId);
       if (duplicate) {
         score += 30;
         reasons.push(duplicate);
@@ -395,6 +396,7 @@ export class ListingBrainService {
   private async looksLikeDuplicate(
     input: BrainInput,
     ownerId: string,
+    excludeId?: string,
   ): Promise<string | null> {
     if (!Types.ObjectId.isValid(ownerId)) return null;
 
@@ -406,8 +408,10 @@ export class ListingBrainService {
 
       const recent = await this.propertyModel
         .find({
-          owner: new Types.ObjectId(ownerId),
+          // Owner ids are stored as ObjectId on some listings and as strings on others.
+          owner: { $in: [new Types.ObjectId(ownerId), ownerId] },
           createdAt: { $gte: since },
+          ...(excludeId && Types.ObjectId.isValid(excludeId) ? { _id: { $ne: new Types.ObjectId(excludeId) } } : {}),
           status: { $in: ['pending', 'approved'] },
         })
         .select('title price')

@@ -31,6 +31,8 @@ interface AuthContextType {
     password: string;
     /** The city they work in (its id) — they are listed on that city's dealers page. */
     city?: string;
+    /** Their mobile number — required: buyers call agents on it. */
+    phone: string;
   }) => Promise<void>;
   /**
    * Re-issue the token and re-read the user.
@@ -183,6 +185,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     email: string;
     password: string;
     city?: string;
+    phone: string;
   }) => {
     const response = await api.post("/auth/register", data);
 

@@ -5,6 +5,7 @@ import {
   IsString,
   IsOptional,
   IsMongoId,
+  Matches,
 } from 'class-validator';
 
 export class RegisterDto {
@@ -42,6 +43,15 @@ export class RegisterDto {
   @IsOptional()
   @IsMongoId({ message: 'Choose your city from the list' })
   city?: string;
+
+  /**
+   * Every account is an agent's, and buyers call agents — so a mobile number
+   * is required: 03xx xxxxxxx or +92 3xx xxxxxxx. Stored as 03xxxxxxxxx.
+   */
+  @IsNotEmpty({ message: 'Enter your mobile number' })
+  @IsString()
+  @Matches(/^\s*(?:\+?92|0)\s*3\d{2}[\s-]*\d{7}\s*$/, { message: 'Enter a Pakistani mobile number, e.g. 0300 1234567' })
+  phone: string;
 
   /*
    * No role here on purpose.

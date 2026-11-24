@@ -353,11 +353,13 @@ export class PropertyService {
 
         /*
          * Plans with instant publishing (Agency, Agency Plus) skip the review
-         * queue — unless the brain found something seriously wrong.
+         * queue when the brain is switched off. With it on, a clean listing
+         * is already live and a flagged one waits — no plan skips the brain.
          */
         if (finalStatus === 'pending' && userRole !== 'ADMIN' && userId) {
             const plan = await this.subscriptionService.getEffectivePlan(userId).catch(() => null);
-            if (plan?.perks.autoPublish && (brainVerdict?.score ?? 0) < 80) finalStatus = 'approved';
+            // Never past the brain: a listing it flagged waits for the admin, whatever the plan.
+            if (plan?.perks.autoPublish && !brainVerdict) finalStatus = 'approved';
         }
 
         // Photos per listing, as the plan says (the admin is not limited).
@@ -1919,18 +1921,21 @@ export class PropertyService {
           }
 
           /*
-           * Re-scored on edit.
+           * Every save by an agent goes through the brain — never bypassed.
            *
            * Without this, the way past the brain is obvious: post something
-           * clean, let it publish, then edit a phone number into the
-           * description. So a non-admin editing a live listing is screened
-           * again on the new text, and anything that now fails goes back to
-           * the queue. An admin's edit is never second-guessed.
+           * clean (or let an admin clean it and publish it), then edit the
+           * phone number back into the description. So every non-admin save
+           * is screened on the text as it now stands — whichever button was
+           * pressed, whatever the listing's status — and anything that fails
+           * goes to the approval queue with the reasons. Only a draft is
+           * skipped: it is not public, and it is screened when submitted.
+           * An admin's edit is never second-guessed.
            */
+          const nextStatus = String(updateData.status ?? property.status ?? '');
           if (
             userRole !== 'ADMIN' &&
-            property.status === 'approved' &&
-            updateData.status === undefined &&
+            nextStatus !== 'draft' &&
             this.brain.isEnabled()
           ) {
             const photos = [
@@ -1955,8 +1960,9 @@ export class PropertyService {
                 hasVideo: Boolean(updateData.videoUrl ?? property.videoUrl),
                 features: (updateData.features ?? property.features ?? []) as string[],
               },
-              // No duplicate check here: a listing is not a duplicate of itself.
-              undefined,
+              // Duplicates are checked against the agent's other listings, not this one.
+              String(property.owner ?? ''),
+              String(property._id),
             );
 
             updateData.moderationScore = verdict.score;
@@ -1966,7 +1972,10 @@ export class PropertyService {
             if (verdict.action === 'review') {
               updateData.status = 'pending';
               updateData.autoPublished = false;
+            }
 
+            // Pulled off the site: tell the office. (A listing already waiting shows its new reasons in the queue.)
+            if (verdict.action === 'review' && (property.status === 'approved' || property.status === 'expired')) {
               this.discord.send({
                 title: '⚠️ Live listing pulled back for review after an edit',
                 description: String(updateData.title ?? property.title ?? '').slice(0, 300),
@@ -2029,6 +2038,38 @@ export class PropertyService {
         if (wasExpired) {
           const check = await this.subscriptionService.canCreateProperty(ownerId);
           if (!check.canCreate) throw new ForbiddenException(check.message || 'Your plan has no free listing slot');
+        }
+        // Back on the site only through the brain: an agent's renewal is screened like any save.
+        if (userRole !== 'ADMIN' && this.brain.isEnabled()) {
+          const photos = [property.mainPhotoUrl, ...(property.additionalPhotosUrls ?? [])].filter((url): url is string => Boolean(url));
+          const verdict = await this.brain.review(
+            {
+              title: String(property.title ?? ''),
+              description: String(property.description ?? ''),
+              price: Number(property.price) || 0,
+              areaSize: Number(property.areaSize) || 0,
+              marla: Number(property.marla) || 0,
+              listingType: property.listingType as 'rent' | 'sale',
+              propertyType: String(property.propertyType ?? ''),
+              bedrooms: Number(property.bedrooms) || 0,
+              bathrooms: Number(property.bathrooms) || 0,
+              location: String(property.location ?? ''),
+              contactNumber: String(property.contactNumber ?? ''),
+              photos,
+              hasVideo: Boolean(property.videoUrl),
+              features: (property.features ?? []) as string[],
+            },
+            ownerId,
+            String(property._id),
+          );
+          if (verdict.action === 'review') {
+            await this.propertyModel.updateOne(
+              { _id: property._id },
+              { $set: { status: 'pending', autoPublished: false, moderationScore: verdict.score, moderationReasons: verdict.reasons, moderationSource: verdict.source } },
+            );
+            this.bustPropertyCaches(property.slug).catch(() => {});
+            return { _id: String(property._id), status: 'pending', expiresAt: null, reasons: verdict.reasons };
+          }
         }
         const plan = await this.subscriptionService.getEffectivePlan(ownerId);
         const free = plan.tier === 'free' && !plan.subscription;

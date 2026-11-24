@@ -45,6 +45,12 @@ const registerSchema = z.object({
   password: z.string().min(6, { message: 'Use at least 6 characters' }),
   // Agents and agencies are listed on their city's property dealers page.
   city: z.string().min(1, { message: 'Choose the city you work in' }),
+  // Buyers call agents: a Pakistani mobile is required (03xx xxxxxxx or +92 3xx xxxxxxx).
+  phone: z
+    .string()
+    .trim()
+    .min(1, { message: 'Enter your mobile number' })
+    .regex(/^(?:\+?92|0)\s*3\d{2}[\s-]*\d{7}$/, { message: 'Enter a Pakistani mobile number, e.g. 0300 1234567' }),
 })
 
 type FormValues = z.infer<typeof registerSchema>
@@ -68,7 +74,7 @@ function RegisterForm() {
 
   const form = useForm<FormValues>({
     resolver: zodResolver(registerSchema),
-    defaultValues: { name: '', email: '', password: '', city: '' },
+    defaultValues: { name: '', email: '', password: '', city: '', phone: '' },
   })
 
   async function onSubmit(values: FormValues) {
@@ -91,6 +97,7 @@ function RegisterForm() {
         email: values.email.trim().toLowerCase(),
         password: values.password,
         city: values.city,
+        phone: values.phone.trim(),
       })
 
       toast.success(`Welcome to ${siteName}`, {
@@ -180,6 +187,25 @@ function RegisterForm() {
                 <p className="text-sm text-destructive">{form.formState.errors.city.message}</p>
               ) : (
                 <p className="text-xs text-muted-foreground">You will be listed on this city&apos;s property dealers page.</p>
+              )}
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="phone">Mobile number</Label>
+              <Input
+                id="phone"
+                type="tel"
+                inputMode="tel"
+                placeholder="0300 1234567"
+                autoComplete="tel"
+                {...form.register('phone')}
+                disabled={isLoading}
+                className="h-11"
+              />
+              {form.formState.errors.phone ? (
+                <p className="text-sm text-destructive">{form.formState.errors.phone.message}</p>
+              ) : (
+                <p className="text-xs text-muted-foreground">Buyers and tenants call you on this number.</p>
               )}
             </div>
 
