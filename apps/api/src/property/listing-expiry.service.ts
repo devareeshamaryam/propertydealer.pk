@@ -78,7 +78,8 @@ export class ListingExpiryService implements OnApplicationBootstrap, OnModuleDes
       const admins = new Set([...accounts.filter((u: any) => u.role === 'ADMIN').map((u) => String(u._id)), ...uniq.filter((o) => !known.has(o))]);
 
       const now = new Date();
-      const end = new Date(now.getTime() + PropertyService.FREE_LISTING_DAYS * 24 * 60 * 60 * 1000);
+      // Null while Free listings have no time limit: then nobody's listing is dated, and old end dates are cleared.
+      const end = PropertyService.freeListingEnd();
       let dated = 0;
       let undated = 0;
       for (const owner of uniq) {
@@ -88,7 +89,7 @@ export class ListingExpiryService implements OnApplicationBootstrap, OnModuleDes
           undated += (await col.updateMany({ ...live, expiresAt: { $ne: null } }, { $unset: { expiresAt: '' } })).modifiedCount;
           continue;
         }
-        if (await isFree(owner)) {
+        if (end && (await isFree(owner))) {
           dated += (await col.updateMany({ ...live, expiresAt: null }, { $set: { expiresAt: end } })).modifiedCount;
         } else {
           undated += (await col.updateMany({ ...live, expiresAt: { $ne: null } }, { $unset: { expiresAt: '' } })).modifiedCount;

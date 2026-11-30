@@ -43,9 +43,9 @@ export const PERK_LABELS: { key: keyof Plan; label: string; hint: string }[] = [
   { key: 'socialLinks', label: 'Social links', hint: 'Facebook, Instagram, YouTube, TikTok and website on your profile' },
 ];
 
-/** "1 month", "1 year", "45 days" — the free plan's is per listing (renewed for free). */
+/** "1 month", "1 year", "45 days" — the free plan has no time limit. */
 export function planDuration(p: Pick<Plan, 'price' | 'duration'>): string {
-  if (!p.price) return '1 month per listing';
+  if (!p.price) return 'No time limit';
   if (p.duration === 30 || p.duration === 31) return '1 month';
   if (p.duration === 365) return '1 year';
   return `${p.duration} days`;
@@ -91,7 +91,7 @@ export function planBenefits(p: Plan): PlanBenefit[] {
       label: paid ? `Up to ${PLAN_VIEWS_X}x more views` : 'Standard visibility',
       hint: paid ? 'On your featured listings, next to a regular listing — measured on PropertyDealer.pk' : `Upgrade to feature listings and get up to ${PLAN_VIEWS_X}x more views`,
     },
-    { key: 'listings', on: true, label: n(p.propertyLimit, 'live listing', 'live listings'), hint: !p.price ? 'Live for a month at a time — renew for free' : team > 0 ? 'Shared by you and your agents' : 'Live at the same time' },
+    { key: 'listings', on: true, label: n(p.propertyLimit, 'live listing', 'live listings'), hint: !p.price ? 'Free, with no time limit' : team > 0 ? 'Shared by you and your agents' : 'Live at the same time' },
     { key: 'photos', on: true, label: `Up to ${p.photosPerProperty || 20} photos per listing`, hint: 'Plus a walkthrough video' },
     { key: 'featured', on: featured > 0, label: featured > 0 ? n(featured, 'featured listing', 'featured listings') : 'Featured listings', hint: `Shown first in search with a Featured tag — seen about ${FEATURED_SEEN_X}x and opened about ${FEATURED_OPENED_X}x as often as a regular listing` },
     { key: 'verified', on: !!p.verifiedBadge, label: 'Verified badge', hint: 'On your profile, listings and listing cards' },

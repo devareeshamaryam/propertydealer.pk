@@ -83,6 +83,50 @@ export class SetupService implements OnApplicationBootstrap {
     await this.job('brand-name-v1', () => this.brandName());
     await this.job('plans-v3', () => this.plansV3());
     await this.job('plans-v4-profile', () => this.plansProfile());
+    await this.job('plans-v5-limits', () => this.plansV5Limits());
+  }
+
+  /**
+   * Bigger limits on every plan: Free gives 7 live listings with no time
+   * limit, and each paid plan rises from there. Only ever raised — a number
+   * the admin set higher stays — and the plan's own wording ("5 live
+   * listings", "a month") follows the new numbers.
+   */
+  private async plansV5Limits() {
+    const AT_LEAST: Record<string, { propertyLimit: number; featuredListings: number; teamMembers?: number }> = {
+      free: { propertyLimit: 7, featuredListings: 0 },
+      starter: { propertyLimit: 20, featuredListings: 2 },
+      dealer: { propertyLimit: 50, featuredListings: 5 },
+      agency: { propertyLimit: 150, featuredListings: 20, teamMembers: 3 },
+      'agency plus': { propertyLimit: 400, featuredListings: 50, teamMembers: 10 },
+    };
+    const updated: string[] = [];
+    for (const pkg of await this.packages.find().exec()) {
+      const p: any = pkg;
+      const name = String(pkg.name).trim().toLowerCase();
+      const key = AT_LEAST[name] ? name : Number(p.price ?? 0) <= 0 ? 'free' : '';
+      const target = AT_LEAST[key];
+      if (!target) continue;
+      for (const [k, v] of Object.entries(target)) p[k] = Math.max(Number(p[k] ?? 0), v as number);
+      const limit = Number(p.propertyLimit);
+      const featured = Number(p.featuredListings);
+      if (Array.isArray(p.features)) {
+        p.features = p.features.map((f: unknown) => {
+          const line = String(f ?? '');
+          if (/^\s*\d+\s+live listings?\b/i.test(line)) return `${limit} live listings${key === 'free' ? ' — no time limit' : ''}`;
+          if (/^\s*\d+\s+featured listings?\b/i.test(line)) return line.replace(/^\s*\d+\s+featured listings?/i, `${featured} featured listing${featured === 1 ? '' : 's'}`);
+          if (key === 'free' && /(stays live for a month|renew it for free|a month)/i.test(line)) return 'No time limit — listings stay live';
+          return line;
+        });
+      }
+      if (key === 'free' && /(a month|renew it for free|no expiry)/i.test(String(p.description ?? ''))) {
+        p.description = `Start listing today — no card needed. ${limit} live listings, free, with no time limit.`;
+      }
+      await pkg.save();
+      updated.push(`${pkg.name}: ${limit} listings, ${featured} featured`);
+    }
+    void this.revalidate.revalidate({ tags: ['packages'], paths: ['/', '/packages'] });
+    return { updated };
   }
 
   /** The profile page as a plan benefit: on for the paid plans, off for Free — only where nobody has set it yet. */

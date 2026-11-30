@@ -126,8 +126,19 @@ export class PropertyService {
      */
     static readonly AVAILABILITY_GRACE_DAYS = 15;
 
-    /** How long a Free-plan listing stays live before it needs renewing. */
-    static readonly FREE_LISTING_DAYS = 30;
+    /**
+     * How long a Free-plan listing stays live before it needs renewing.
+     * 0 = no time limit — the rule now: Free listings stay up like paid ones.
+     * (Set a number of days again to bring the monthly renewal back.)
+     */
+    static readonly FREE_LISTING_DAYS = 0;
+
+    /** The end date a Free-plan listing gets today, or null when there is no time limit. */
+    static freeListingEnd(): Date | null {
+        return PropertyService.FREE_LISTING_DAYS > 0
+            ? new Date(Date.now() + PropertyService.FREE_LISTING_DAYS * 24 * 60 * 60 * 1000)
+            : null;
+    }
 
     /** Settings → General → Listings: days a sold/rented listing stays in the lists. */
     private async graceCutoff(): Promise<Date> {
@@ -374,12 +385,12 @@ export class PropertyService {
         // Drafts do not consume subscription slots — they aren't published yet.
         const consumesSubscription = userRole !== 'ADMIN' && finalStatus !== 'draft';
 
-        // On the Free plan a listing stays live for a month (renewable); paid plans' listings do not expire.
+        // A Free-plan listing gets an end date only while Free listings have a time limit (FREE_LISTING_DAYS).
         let expiresAt: Date | undefined;
-        if (consumesSubscription) {
+        if (consumesSubscription && PropertyService.FREE_LISTING_DAYS > 0) {
           const effective = await this.subscriptionService.getEffectivePlan(userId).catch(() => null);
           if (effective && effective.tier === 'free' && !effective.subscription) {
-            expiresAt = new Date(Date.now() + PropertyService.FREE_LISTING_DAYS * 24 * 60 * 60 * 1000);
+            expiresAt = PropertyService.freeListingEnd() ?? undefined;
           }
         }
 
@@ -1623,7 +1634,10 @@ export class PropertyService {
         const property = await this.propertyModel
           .findByIdAndUpdate(
             id,
-            restart ? { status, expiresAt: new Date(Date.now() + PropertyService.FREE_LISTING_DAYS * 24 * 60 * 60 * 1000) } : { status },
+            // No time limit on Free listings: approving one clears any old end date.
+            restart || (status === 'approved' && PropertyService.FREE_LISTING_DAYS <= 0)
+              ? { status, expiresAt: PropertyService.freeListingEnd() }
+              : { status },
             { new: true },
           )
           .exec();
@@ -2073,7 +2087,7 @@ export class PropertyService {
         }
         const plan = await this.subscriptionService.getEffectivePlan(ownerId);
         const free = plan.tier === 'free' && !plan.subscription;
-        const expiresAt = free ? new Date(Date.now() + PropertyService.FREE_LISTING_DAYS * 24 * 60 * 60 * 1000) : null;
+        const expiresAt = free ? PropertyService.freeListingEnd() : null;
         // A field update, not save(): older listings may lack fields today's form requires.
         await this.propertyModel.updateOne(
           { _id: property._id },

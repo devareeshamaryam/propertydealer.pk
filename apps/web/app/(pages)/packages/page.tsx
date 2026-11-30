@@ -16,7 +16,7 @@ import { FEATURED_OPENED_X, FEATURED_SEEN_X, PLAN_VIEWS_X, planBenefits, planDur
 const FAQS = [
   {
     q: 'Do I need a package to post a property?',
-    a: 'No. Every account can keep one listing live for free. A free listing stays up for a month and you can renew it for free from My Listings. A package is for listing more (with no monthly renewing), featuring listings and the agency benefits.',
+    a: 'No. Every account can keep 7 listings live for free, with no time limit — they stay up until you take them down. A package is for listing more, featuring listings and the agency benefits.',
   },
   {
     q: 'What does the Verified badge do?',

@@ -80,11 +80,11 @@ export class SubscriptionService {
   /**
    * Live listings allowed without a paid package.
    *
-   * Deliberately a constant rather than a Setting lookup: it is read on every
-   * "add property" attempt, and one is the number that makes the dashboard
-   * usable on day one while still leaving a reason to buy a package.
+   * Used only when there is no Free package (Dashboard → Packages sets it
+   * otherwise). Seven, with no time limit: enough for a dealer to put their
+   * stock up on day one; paid plans scale up from there.
    */
-  static readonly FREE_PROPERTY_LIMIT = 1;
+  static readonly FREE_PROPERTY_LIMIT = 7;
 
   private freeCache: { at: number; pkg: any } | null = null;
 
@@ -279,7 +279,7 @@ export class SubscriptionService {
   async findAll(): Promise<SubscriptionDocument[]> {
     return this.subscriptionModel
       .find()
-      .populate('userId', 'name email')
+      .populate({ path: 'userId', select: 'name email phone whatsappNumber companyName city', populate: { path: 'city', select: 'name' } })
       .populate('packageId')
       .sort({ createdAt: -1 })
       .exec();
@@ -288,7 +288,7 @@ export class SubscriptionService {
   async findOne(id: string): Promise<SubscriptionDocument> {
     const subscription = await this.subscriptionModel
       .findById(id)
-      .populate('userId', 'name email')
+      .populate({ path: 'userId', select: 'name email phone whatsappNumber companyName city', populate: { path: 'city', select: 'name' } })
       .populate('packageId')
       .exec();
 

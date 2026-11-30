@@ -9,6 +9,10 @@ import {
   Check,
   CreditCard,
   Loader2,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
   Receipt,
   RefreshCcw,
   X,
@@ -47,7 +51,9 @@ import { apiErrorMessage } from "@/components/dashboard/api-error";
 
 interface SubscriptionRecord {
   _id: string;
-  userId?: { _id?: string; name?: string; email?: string } | string;
+  userId?:
+    | { _id?: string; name?: string; email?: string; phone?: string; whatsappNumber?: string; companyName?: string; city?: { name?: string } | string }
+    | string;
   packageId?:
     | { _id?: string; name?: string; propertyLimit?: number; price?: number }
     | string;
@@ -100,6 +106,41 @@ function formatDate(value?: string) {
 function userOf(sub: SubscriptionRecord) {
   if (sub.userId && typeof sub.userId === "object") return sub.userId;
   return undefined;
+}
+
+/** "0300 1234567" / "+92 300…" → "923001234567" for a WhatsApp link. */
+function waNumber(raw?: string) {
+  const d = String(raw ?? "").replace(/\D/g, "");
+  if (!d) return "";
+  return d.startsWith("92") ? d : d.startsWith("0") ? `92${d.slice(1)}` : d;
+}
+
+/** Call, WhatsApp and email — so the office can reach whoever wants a plan. */
+function ContactLinks({ owner, plan }: { owner?: ReturnType<typeof userOf>; plan?: string }) {
+  if (!owner) return null;
+  const phone = owner.phone?.trim();
+  const wa = waNumber(owner.whatsappNumber || owner.phone);
+  const text = encodeURIComponent(`Assalam o Alaikum ${owner.name ?? ""}, this is about your ${plan ? `${plan} ` : ""}plan request on our website.`);
+  const link = "inline-flex h-7 items-center gap-1 rounded-md border px-2 text-xs font-medium hover:bg-muted";
+  return (
+    <div className="mt-1.5 flex flex-wrap gap-1.5">
+      {phone && (
+        <a href={`tel:${phone.replace(/\s+/g, "")}`} className={link} title={`Call ${phone}`}>
+          <Phone className="h-3.5 w-3.5" /> Call
+        </a>
+      )}
+      {wa && (
+        <a href={`https://wa.me/${wa}?text=${text}`} target="_blank" rel="noopener noreferrer" className={cn(link, "border-emerald-300 text-emerald-700 hover:bg-emerald-50")}>
+          <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
+        </a>
+      )}
+      {owner.email && (
+        <a href={`mailto:${owner.email}`} className={link}>
+          <Mail className="h-3.5 w-3.5" /> Email
+        </a>
+      )}
+    </div>
+  );
 }
 
 function packageOf(sub: SubscriptionRecord) {
@@ -160,6 +201,8 @@ export default function SubscriptionsPage() {
     (sub: SubscriptionRecord) => [
       userOf(sub)?.name,
       userOf(sub)?.email,
+      userOf(sub)?.phone,
+      userOf(sub)?.companyName,
       packageOf(sub)?.name,
       sub.status,
       sub.paymentStatus,
@@ -201,7 +244,7 @@ export default function SubscriptionsPage() {
     confirm({
       title: "Cancel this plan?",
       description:
-        "It ends immediately — the agent goes back to the Free plan and can publish one listing at a time. Their existing listings stay up. This cannot be undone; you would have to give them the plan again.",
+        "It ends immediately — the agent goes back to the Free plan and its listing limit. Their existing listings stay up. This cannot be undone; you would have to give them the plan again.",
       confirmLabel: "Cancel the plan",
       destructive: true,
       onConfirm: async () => {
@@ -364,7 +407,7 @@ export default function SubscriptionsPage() {
           <TableToolbar
             search={table.search}
             onSearchChange={table.setSearch}
-            placeholder="Search by user, email or package…"
+            placeholder="Search by user, email, phone or package…"
           />
           <FilterChips<StatusFilter>
             aria-label="Filter by status"
@@ -439,10 +482,26 @@ export default function SubscriptionsPage() {
                       <TableCell>
                         <p className="font-medium">
                           {owner?.name ?? "Unknown user"}
+                          {owner?.companyName && <span className="font-normal text-muted-foreground"> · {owner.companyName}</span>}
                         </p>
                         <p className="truncate text-sm text-muted-foreground">
                           {owner?.email ?? "—"}
                         </p>
+                        <p className="flex flex-wrap items-center gap-x-3 text-sm text-muted-foreground">
+                          {owner?.phone ? (
+                            <span className="inline-flex items-center gap-1 tabular-nums text-foreground">
+                              <Phone className="h-3.5 w-3.5" /> {owner.phone}
+                            </span>
+                          ) : (
+                            <span className="text-amber-700">No phone saved</span>
+                          )}
+                          {owner?.city && typeof owner.city === "object" && owner.city.name && (
+                            <span className="inline-flex items-center gap-1">
+                              <MapPin className="h-3.5 w-3.5" /> {owner.city.name}
+                            </span>
+                          )}
+                        </p>
+                        <ContactLinks owner={owner} plan={plan?.name ?? sub.planName} />
                       </TableCell>
                       <TableCell>
                         <p className="font-medium">{plan?.name ?? "—"}</p>

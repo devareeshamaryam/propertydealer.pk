@@ -165,7 +165,7 @@ export default function AccountsPanel() {
                     {r.verified && <BadgeCheck className="h-4 w-4 text-sky-500" aria-label="Verified" />}
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    {r.plan.endDate ? `until ${fmt(r.plan.endDate)}` : r.plan.name === "Free" ? "1 live listing" : ""}
+                    {r.plan.endDate ? `until ${fmt(r.plan.endDate)}` : r.plan.name === "Free" ? "Free plan" : ""}
                     {r.plan.granted ? " · given by admin" : ""}
                   </p>
                   {r.pendingInvoice && (

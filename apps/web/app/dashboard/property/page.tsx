@@ -1192,7 +1192,7 @@ export default function PropertiesPage() {
                                   <RefreshCw className={cn("h-4 w-4", property.status === "expired" ? "text-orange-600" : "text-muted-foreground")} />
                                 </Button>
                               </TooltipTrigger>
-                              <TooltipContent>{property.status === "expired" ? "Renew — show it again for a month" : "Renew — restart its month"}</TooltipContent>
+                              <TooltipContent>{property.status === "expired" ? "Renew — show it again" : "Renew"}</TooltipContent>
                             </Tooltip>
                           )}
 
