@@ -156,6 +156,13 @@ export class SubscriptionController {
     );
   }
 
+  /** Move an account back to the Free plan: all its active plans end now. */
+  @Post('downgrade')
+  @UseGuards(JwtAuthGuard, AdminGuard)
+  async downgrade(@Body('userId') userId: string, @Request() req) {
+    return this.subscriptionService.downgradeToFree(userId, req.user?.userId);
+  }
+
   @Put(':id/activate')
   @UseGuards(JwtAuthGuard, AdminGuard)
   async activate(@Param('id') id: string) {

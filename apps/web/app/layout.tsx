@@ -14,6 +14,8 @@ import { MaterialTypesProvider } from "@/components/MaterialTypesProvider";
 import { getMaterialTypes } from "@/lib/materials";
 import { getSiteSettings } from "@/lib/site-settings.server";
 import { isHex, themeStyle } from "@/lib/site-settings";
+import { verificationCodes } from "@/lib/verification";
+import WhatsAppRef from '@/components/WhatsAppRef';
 
 // ✅ Sirf Geist Sans — Mono hata diya (FCP improve)
 const geistSans = Geist({
@@ -110,7 +112,15 @@ export async function generateMetadata(): Promise<Metadata> {
     meta.creator = s.siteName;
     meta.publisher = s.siteName;
   }
-  if (s.googleVerification) meta.verification = { google: s.googleVerification };
+  // Search Console / Bing codes, cleaned of whatever was pasted around them (lib/verification.ts).
+  const google = verificationCodes(s.googleVerification);
+  const bing = verificationCodes(s.bingVerification);
+  if (google.length || bing.length) {
+    meta.verification = {
+      ...(google.length ? { google: google.length === 1 ? google[0] : google } : {}),
+      ...(bing.length ? { other: { 'msvalidate.01': bing } } : {}),
+    };
+  }
   /*
    * The favicon from Settings → Appearance, and only that one: the built-in
    * favicon.ico now lives in public/ (still served at /favicon.ico) instead
@@ -155,6 +165,7 @@ export default async function RootLayout({
     // every component reads them through the Tailwind tokens.
     <html lang="en" className={fontVariables} style={themeStyle(settings)}>
       <body className="antialiased">
+        <WhatsAppRef />
         {/* First, and outside the providers: a stale document that cannot load
             its chunks must still be able to rescue itself. */}
         <ChunkReloadGuard />

@@ -3,13 +3,14 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
-import { BadgeCheck, ExternalLink, Gift, List, Loader2, Search, Users } from "lucide-react";
+import { ArrowDownCircle, BadgeCheck, ExternalLink, Gift, List, Loader2, Search, Users } from "lucide-react";
 import { packageApi, subscriptionApi, type AccountRow, type AccountsPage } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { DataCard } from "@/components/dashboard/data-card";
 import { apiErrorMessage } from "@/components/dashboard/api-error";
+import { ConfirmDialog, useConfirm } from "@/components/dashboard";
 import { agentProfilePath } from "@/lib/agent";
 import { cn } from "@/lib/utils";
 
@@ -76,6 +77,29 @@ export default function AccountsPanel() {
       }
     }
   };
+
+  const { confirm, dialogProps } = useConfirm();
+  const [downgrading, setDowngrading] = useState<string | null>(null);
+  // Paid or given plan → Free, right away.
+  const toFree = (row: AccountRow) =>
+    confirm({
+      title: `Move ${row.companyName || row.name || row.email} to the Free plan?`,
+      description: `Their ${row.plan.name} plan ends now. Their listings stay up, but they cannot add more than the Free plan allows, and extra featured listings are un-pinned. This cannot be undone — give a plan again if needed.`,
+      confirmLabel: "Move to Free",
+      destructive: true,
+      onConfirm: async () => {
+        setDowngrading(row._id);
+        try {
+          await subscriptionApi.downgradeToFree(row._id);
+          toast.success(`${row.name || row.email} is now on the Free plan`);
+          void load();
+        } catch (e) {
+          toast.error(apiErrorMessage(e, "Could not change the plan"));
+        } finally {
+          setDowngrading(null);
+        }
+      },
+    });
 
   const grant = async () => {
     if (!granting || !planId) return;
@@ -195,7 +219,12 @@ export default function AccountsPanel() {
                   </Button>
                   {!r.agency && (
                     <Button variant="outline" size="sm" onClick={() => void openGrant(r)}>
-                      <Gift className="mr-1 h-3.5 w-3.5" /> Give plan
+                      <Gift className="mr-1 h-3.5 w-3.5" /> {r.plan.subscriptionId ? "Change plan" : "Give plan"}
+                    </Button>
+                  )}
+                  {r.plan.subscriptionId && (
+                    <Button variant="outline" size="sm" className="text-red-600 hover:text-red-700" disabled={downgrading === r._id} onClick={() => toFree(r)}>
+                      {downgrading === r._id ? <Loader2 className="mr-1 h-3.5 w-3.5 animate-spin" /> : <ArrowDownCircle className="mr-1 h-3.5 w-3.5" />} Move to Free
                     </Button>
                   )}
                 </div>
@@ -241,6 +270,7 @@ export default function AccountsPanel() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      <ConfirmDialog {...dialogProps} />
     </DataCard>
   );
 }

@@ -731,6 +731,11 @@ export const subscriptionApi = {
    * For the dealer who paid cash at the office, or an agency being courted.
    * It takes effect immediately — same entitlement as a purchased plan.
    */
+  /** Back to the Free plan: every active plan of the account ends now (admin only). */
+  downgradeToFree: async (userId: string) => {
+    const response = await api.post("/subscriptions/downgrade", { userId });
+    return response.data as { cancelled: number };
+  },
   assignPlan: async (userId: string, packageId: string) => {
     const response = await api.post("/subscriptions/assign", {
       userId,

@@ -325,10 +325,10 @@ export class SubscriptionService {
     const endDate = new Date(startDate);
     endDate.setDate(endDate.getDate() + packageDoc.duration);
 
-    // One active plan at a time, exactly as activate() enforces.
+    // One active plan at a time, exactly as activate() enforces. (userId is a string on some rows, an ObjectId on others.)
     await this.subscriptionModel
       .updateMany(
-        { userId, status: 'active' },
+        { userId: { $in: AgencyService.anyIds([String(userId)]) }, status: 'active' },
         { $set: { status: 'expired' } },
       )
       .exec();
@@ -490,6 +490,34 @@ export class SubscriptionService {
     }
 
     return saved;
+  }
+
+  /**
+   * Back to the Free plan: every active plan of this account ends now —
+   * paid or given by the admin. Their listings stay up; over the Free limit
+   * they simply cannot add more, and pinned listings beyond what Free allows
+   * are un-pinned by the hourly listing check.
+   */
+  async downgradeToFree(userId: string, adminId?: string): Promise<{ cancelled: number }> {
+    if (!Types.ObjectId.isValid(String(userId))) throw new BadRequestException('Unknown account');
+    const ids = AgencyService.anyIds([String(userId)]);
+    const active = await this.subscriptionModel.find({ userId: { $in: ids }, status: 'active' }).select('planName invoiceNumber').lean().exec();
+    if (!active.length) throw new BadRequestException('This account is already on the Free plan');
+    const res = await this.subscriptionModel.updateMany({ userId: { $in: ids }, status: 'active' }, { $set: { status: 'cancelled' } }).exec();
+    void this.agency.refreshVerified();
+    this.discord.send({
+      title: '⬇️ Moved to the Free plan by admin',
+      description: active.map((s: any) => `${s.planName ?? 'Plan'} ${s.invoiceNumber ?? ''}`.trim()).join(' · '),
+      url: '/dashboard/subscriptions',
+      color: DISCORD_COLORS.review,
+      category: 'Payments',
+      who: [
+        { label: '👤 Agent', id: userId },
+        ...(adminId ? [{ label: '🛡️ By', id: adminId }] : []),
+      ],
+      links: [{ label: 'Subscriptions', url: '/dashboard/subscriptions' }],
+    });
+    return { cancelled: res.modifiedCount };
   }
 
   async incrementPropertyCount(
