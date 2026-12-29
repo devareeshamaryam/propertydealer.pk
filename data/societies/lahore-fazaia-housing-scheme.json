@@ -10,39 +10,53 @@
  "photos": [],
  "guide": {
   "published": true,
-  "tagline": "Pakistan Air Force's housing scheme in Lahore",
-  "developer": "Fazaia Housing Scheme (PAF)",
-  "approvedBy": "",
-  "approval": "",
-  "totalArea": "",
-  "launched": "",
-  "possession": "",
-  "plotSizes": "",
-  "address": "Lahore",
+  "tagline": "Pakistan Air Force LDA-approved residential scheme on Main Raiwind Road near Lahore Ring Road",
+  "developer": "Pakistan Air Force (PAF) Directorate of Estate & Projects",
+  "approvedBy": "LDA",
+  "approval": "approved",
+  "totalArea": "Over 4,000 Kanal (Phases 1 and 2)",
+  "launched": "2003",
+  "possession": "Fully developed and inhabited in Phase 1; developed in Phase 2",
+  "plotSizes": "5 Marla, 10 Marla and 1 Kanal residential; 4 & 8 Marla commercial",
+  "address": "Main Raiwind Road near Adda Plot (Phase 1) & Sharif Medical City Road (Phase 2), Lahore",
+  "phone": "042-35322027",
+  "website": "",
   "nearby": [
-   "Raiwind Road",
-   "Lahore Ring Road"
+   "Lahore Ring Road (Fazaia Interchange) — direct access from Phase 1",
+   "Adda Plot & Main Raiwind Road — primary commercial & transit spine",
+   "Lake City & Khayaban-e-Amin — immediate neighbours on Raiwind Road",
+   "Sharif Medical City & Jati Umra — close to Phase 2",
+   "Beaconhouse National University (BNU) — short drive on Raiwind Road"
   ],
   "amenities": [
-   "Gated community with security",
-   "Parks and mosques in every block",
-   "Schools",
-   "Commercial areas"
+   "Gated PAF-managed security & strict access control",
+   "Fazaia Inter College & educational facilities",
+   "Block mosques & landscaped community parks",
+   "Commercial Broadway & block markets",
+   "Carpeted roads & underground utilities in newer zones",
+   "Community centre & healthcare dispensary"
   ],
-  "phone": "",
-  "website": "",
-  "overview": "<p><strong>Fazaia Housing Scheme</strong> is the Pakistan Air Force's housing scheme in Lahore, developed in Phase 1 and Phase 2 with lettered blocks.</p>\n<h2>Buying in Fazaia Housing Scheme</h2>\n<p>Check a file's phase, block and dues with the scheme office before you buy. Browse the houses and plots for sale and rent in each phase below, and call or WhatsApp the dealer directly.</p>",
+  "overview": "<p><strong>Fazaia Housing Scheme Lahore</strong> is a secure, disciplined residential community launched in 2003 by the Pakistan Air Force (PAF) Directorate of Estate and Projects. Split into Phase 1 and Phase 2 along the Raiwind Road corridor, it is widely preferred by families seeking peaceful living, wide roads, and strict security governance.</p>\n<h2>Phase 1 &amp; Phase 2 layout</h2>\n<ul>\n<li><strong>Phase 1 (Main Raiwind Road):</strong> Situated roughly 12.5 km from Thokar Niaz Baig near Adda Plot with direct connectivity to the Lahore Ring Road via the <strong>Fazaia Interchange</strong>. Divided into alphabetical Blocks A through K along with a commercial Broadway, Phase 1 is LDA-approved and densely inhabited.</li>\n<li><strong>Phase 2 (Sharif Medical City Road):</strong> Located slightly further south off Raiwind Road near Jati Umra and Sharif Medical &amp; Dental Complex, offering peaceful 5 Marla, 10 Marla, and 1 Kanal residential plots.</li>\n</ul>\n<h2>Plot sizes &amp; listings</h2>\n<p>Standard residential cuttings are 5 Marla, 10 Marla, and 1 Kanal, complemented by 4 and 8 Marla commercial plots. Every plot transfer is verified through the Fazaia Housing Scheme administration office. Explore <a href=\"/properties/sale/lahore/fazaia-housing-scheme\">houses and plots for sale in Fazaia Housing Scheme Lahore</a> or view <a href=\"/properties/rent/lahore/fazaia-housing-scheme\">homes for rent</a>.</p>",
+  "paymentPlan": "<p>Plots and houses in both Phase 1 and Phase 2 trade on full-cash resale transfers through the Fazaia Housing Scheme estate office.</p><p>Buyers should obtain an official verification/NDC from the society administration (Phase 2 Site Office: 042-35322027) prior to transfer.</p>",
   "faqs": [
    {
-    "q": "How many phases does Fazaia Housing Scheme Lahore have?",
-    "a": "Two: Phase 1 and Phase 2."
+    "q": "Who manages Fazaia Housing Scheme Lahore?",
+    "a": "It is developed and administered by the Pakistan Air Force (PAF) Directorate of Estate and Projects."
    },
    {
-    "q": "Who runs Fazaia Housing Scheme?",
-    "a": "The Pakistan Air Force (PAF)."
+    "q": "Where are Fazaia Housing Scheme Phase 1 and Phase 2 located?",
+    "a": "Phase 1 is on Main Raiwind Road near Adda Plot with direct access to the Fazaia Interchange on Lahore Ring Road, while Phase 2 is located nearby off Sharif Medical City Road."
+   },
+   {
+    "q": "Is Fazaia Housing Scheme Lahore LDA approved?",
+    "a": "Yes, Phase 1 is officially approved by the Lahore Development Authority (LDA)."
+   },
+   {
+    "q": "What plot sizes are available in Fazaia Housing Scheme Lahore?",
+    "a": "Residential plots are primarily 5 Marla, 10 Marla, and 1 Kanal, alongside 4 and 8 Marla commercial plots."
    }
   ],
-  "metaTitle": "Fazaia Housing Scheme Lahore — Phase 1 & 2 & Property for Sale",
-  "metaDescription": "Fazaia Housing Scheme Lahore guide: Phase 1 and Phase 2, and houses and plots for sale and rent."
+  "metaTitle": "Fazaia Housing Scheme Lahore: Phase 1 & 2, Map & Prices",
+  "metaDescription": "Guide to Fazaia Housing Scheme Lahore: Phase 1 on Raiwind Road and Phase 2 near Sharif Medical City, LDA approval, plot sizes, and properties for sale & rent."
  }
 }

@@ -10,41 +10,54 @@
  "photos": [],
  "guide": {
   "published": true,
-  "tagline": "WAPDA Employees Cooperative Housing Society, next to Johar Town",
-  "developer": "WAPDA Employees Cooperative Housing Society",
-  "approvedBy": "",
-  "approval": "",
-  "totalArea": "",
-  "launched": "",
-  "possession": "Fully built",
-  "plotSizes": "5, 10 marla, 1 and 2 kanal",
-  "address": "Wapda Town, Lahore",
-  "nearby": [
-   "Johar Town",
-   "Canal Road",
-   "Khayaban-e-Jinnah",
-   "Valencia"
-  ],
-  "amenities": [
-   "Main boulevard and roundabout",
-   "Parks and mosques in every block",
-   "Schools and colleges",
-   "Commercial markets"
-  ],
+  "tagline": "Mature LDA-approved co-operative residential town off Khayaban-e-Jinnah, next to Johar Town",
+  "developer": "WAPDA Employees Co-operative Housing Society (WECHS)",
+  "approvedBy": "LDA",
+  "approval": "approved",
+  "totalArea": "Approx. 17,000 Kanal (Phases 1 and 2)",
+  "launched": "1978",
+  "possession": "Fully developed and inhabited",
+  "plotSizes": "5 and 10 Marla, 1 and 2 Kanal residential; commercial plots",
+  "address": "Khayaban-e-Jinnah & College Road, near Johar Town, Lahore",
   "phone": "",
   "website": "",
-  "overview": "<p><strong>Wapda Town</strong> is the WAPDA Employees Cooperative Housing Society in south Lahore, next to Johar Town. It is a fully built and lived-in society.</p>\n<h2>Phases</h2>\n<p>Wapda Town is laid out in Phase 1 and Phase 2, each divided into lettered blocks with their own parks and markets.</p>\n<h2>Buying in Wapda Town</h2>\n<p>Browse the houses and plots for sale and rent in each phase below, and call or WhatsApp the dealer directly.</p>",
+  "nearby": [
+   "Johar Town & Emporium Mall — directly north across Khayaban-e-Jinnah",
+   "Valencia Town & NFC Society — directly south",
+   "College Road & Abul Hassan Isfahani Road — major internal links",
+   "Shaukat Khanum Hospital — ~10 minutes north",
+   "University of Central Punjab (UCP) — nearby on Khayaban-e-Jinnah"
+  ],
+  "amenities": [
+   "WAPDA Town Central Mosque & block mosques",
+   "Main Wapda Town Roundabout & Commercial Boulevard",
+   "Schools, colleges & academies",
+   "Clinics & diagnostic centres",
+   "Parks & sports grounds in every block",
+   "Banks, supermarkets & dining outlets",
+   "Full Sui gas, electricity, water & fibre internet"
+  ],
+  "overview": "<p><strong>WAPDA Town Lahore</strong> (developed by the WAPDA Employees Co-operative Housing Society since 1978) is one of southern Lahore's most trusted, fully built residential neighbourhoods. Located along Khayaban-e-Jinnah right next to Johar Town and Valencia Town, its roughly 17,000-Kanal master plan is prized for quiet residential streets, strong civic utilities, and convenient commercial markets.</p>\n<h2>Phases 1 &amp; 2 and block structure</h2>\n<p>WAPDA Town comprises <strong>Phase 1</strong> (with blocks A through K and extensions) and <strong>Phase 2</strong> (Blocks L through R and M/N/P pockets), linked by College Road and Main Boulevard around the landmark WAPDA Town Roundabout. Almost every block features its own mosque, neighbourhood park, and local grocery market.</p>\n<h2>Connectivity &amp; properties</h2>\n<p>With immediate access to Khayaban-e-Jinnah, Canal Road, Pia Road, and Defence Road, residents enjoy quick commutes to Johar Town, Model Town, Raiwind Road, and Lahore Ring Road. Explore <a href=\"/properties/sale/lahore/wapda-town-lahore\">houses and plots for sale in WAPDA Town Lahore</a> or browse <a href=\"/properties/rent/lahore/wapda-town-lahore\">rental houses and portions</a>.</p>",
+  "paymentPlan": "<p>As a completed, fully inhabited co-operative society, properties in WAPDA Town Phase 1 and Phase 2 trade on full resale cash transfers.</p><p>All property transfers and No-Dues Certificates are processed through the WAPDA Employees Co-operative Housing Society (WECHS) office inside WAPDA Town.</p>",
   "faqs": [
    {
-    "q": "Where is Wapda Town Lahore?",
-    "a": "In south Lahore, next to Johar Town and close to Khayaban-e-Jinnah."
+    "q": "Is WAPDA Town Lahore LDA approved?",
+    "a": "Yes. WAPDA Town (WECHS) is an established, LDA-approved housing society across its Phase 1 and Phase 2 blocks."
    },
    {
-    "q": "How many phases does Wapda Town have?",
-    "a": "Two: Phase 1 and Phase 2, each divided into lettered blocks."
+    "q": "Where is WAPDA Town Lahore located?",
+    "a": "It sits in southern Lahore off Khayaban-e-Jinnah and College Road, bordering Johar Town to the north and Valencia Town to the south."
+   },
+   {
+    "q": "How many phases does WAPDA Town Lahore have?",
+    "a": "Two main phases: Phase 1 (Blocks A to K) and Phase 2 (Blocks L to R and adjacent blocks)."
+   },
+   {
+    "q": "What plot sizes are available in WAPDA Town Lahore?",
+    "a": "Standard residential sizes are 5 Marla, 10 Marla, 1 Kanal, and 2 Kanal, along with commercial plots along the main boulevards."
    }
   ],
-  "metaTitle": "Wapda Town Lahore — Phase 1 & 2, Blocks & Property for Sale",
-  "metaDescription": "Wapda Town Lahore guide: location near Johar Town, Phase 1 and Phase 2, blocks, and houses and plots for sale and rent."
+  "metaTitle": "WAPDA Town Lahore: Phase 1 & 2, Blocks, Amenities & Prices",
+  "metaDescription": "Explore WAPDA Town Lahore: Phase 1 and Phase 2 blocks, Khayaban-e-Jinnah access, schools, hospitals, plot sizes, and houses & plots for sale and rent."
  }
 }

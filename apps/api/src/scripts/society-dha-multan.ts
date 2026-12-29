@@ -73,51 +73,52 @@ const PHOTOS = [
 
 const GUIDE = {
   published: true,
-  tagline: "Defence Housing Authority's gated city between Bosan Road and Mattital Road, Multan",
+  tagline: "Defence Housing Authority's flagship gated community between Bosan Road and Mattital Road, Multan",
   developer: 'Defence Housing Authority (DHA) Multan',
+  approvedBy: 'DHA',
   approval: 'approved',
-  totalArea: 'About 9,000 acres',
-  launched: 'Phase 1 announced in 2014',
-  possession: 'Given in Sectors A, H, M, N, Q, R, U, the Villas and Rumanza; other sectors under development',
-  plotSizes: '5, 8 and 10 marla, 1 and 2 kanal residential; 4 and 8 marla commercial; villas of 6, 9 and 12 marla',
+  totalArea: 'Approx. 9,000 acres (Phase 1)',
+  launched: '2014',
+  possession: 'Given in Sectors A, H, M, N, Q, R, U, DHA Villas and Rumanza; other sectors developing',
+  plotSizes: '5, 8 and 10 Marla, 1 and 2 Kanal residential; 4 and 8 Marla commercial; 6, 9 and 12 Marla villas',
   address: 'Between Bosan Road and Mattital Road, near Bahauddin Zakariya University (BZU), Multan',
-  nearby: ['Bahauddin Zakariya University (BZU)', 'Bosan Road', 'Mattital Road', 'Multan Public School (MPS) Road'],
+  nearby: ['Bahauddin Zakariya University (BZU)', 'Bosan Road', 'Mattital Road', 'Multan Public School (MPS) Road', 'Northern Bypass Multan'],
   amenities: [
-    'Gated community with security',
+    'Gated community with 24/7 security',
     'Rumanza signature golf course by Sir Nick Faldo',
     'Rumanza club house with swimming pools and gym',
     'Pearl-Continental golf resort',
-    'The Arena',
-    'Mosques',
+    'The Arena event complex',
+    'Mosques in developed sectors',
     'Parks and green belts',
     'DHA Villas gated community',
     'Shopping arcade and food court',
     'Southern Business District',
     'Mango Museum in Sector A',
-    'Wide boulevards',
+    'Wide carpeted boulevards',
   ],
   phone: '061-111-111-189',
-  website: 'https://www.dhamultan.org',
-  overview: `<p><strong>DHA Multan</strong> is the Defence Housing Authority's planned city in Multan, spread over about 9,000 acres between Bosan Road and Mattital Road, near Bahauddin Zakariya University. It is the largest gated community of South Punjab, with wide boulevards, its own security and sectors laid out for houses, villas and commercial plots.</p>
-<h2>Sectors and possession</h2>
-<p>Phase 1 is divided into lettered sectors. Possession has been given in Sectors A, H, M, N, Q, R and U, in the DHA Villas and in the Rumanza Golf Community, and more sectors such as I, V and B1 are being completed. Sector A, on about 236 acres, offers 1 and 2 kanal plots and is home to the Mango Museum.</p>
-<h2>Plot sizes</h2>
-<p>Residential plots come in 5, 8 and 10 marla and 1 and 2 kanal; commercial plots of 4 and 8 marla are in the Southern Business District on the MPS Road side. The DHA Villas are 556 ready houses of 6, 9 and 12 marla with 3 to 5 bedrooms.</p>
+  website: '',
+  overview: `<p><strong>DHA Multan</strong> is the Defence Housing Authority's flagship planned community in Multan, spread across approximately 9,000 acres between Bosan Road and Mattital Road near Bahauddin Zakariya University (BZU). As South Punjab's largest gated community, it features wide boulevards, underground utilities, 24/7 security, and dedicated residential, villa, and commercial sectors.</p>
+<h2>Sectors and possession status</h2>
+<p>Phase 1 is organised into lettered sectors. Possession has been opened in Sectors A, H, M, N, Q, R and U, along with DHA Villas and the Rumanza Golf Community, while development continues in Sectors B1, D, E, I, L, S, T, V, W2 and Y. Sector A spans roughly 236 acres for 1 and 2 Kanal plots and houses the Mango Museum.</p>
+<h2>Plot sizes and property options</h2>
+<p>Residential plots are offered in 5, 8 and 10 Marla as well as 1 and 2 Kanal cuttings. Commercial plots of 4 and 8 Marla anchor the Southern Business District along the MPS Road side, while DHA Villas feature ready 3- to 5-bedroom homes in 6, 9 and 12 Marla sizes.</p>
 <h2>Rumanza Golf Community</h2>
-<p>Rumanza is built around Pakistan's first signature golf course, designed by Sir Nick Faldo, with a club house, swimming pools, a gym and a Pearl-Continental golf resort. Its plots are 12 marla, 1 kanal and 2 kanal.</p>
-<h2>Buying in DHA Multan</h2>
-<p>Every plot and house is a DHA file: check its sector, size and dues, and transfer it through the DHA office. Browse the houses and plots for sale and rent in each sector below, and call or WhatsApp the dealer directly.</p>`,
+<p>Rumanza is built around Pakistan's first 18-hole championship golf course designed by Sir Nick Faldo, paired with a clubhouse, swimming pools, gym, Pearl-Continental resort, and 12 Marla, 1 Kanal and 2 Kanal residential plots.</p>
+<h2>Buying and exploring properties in DHA Multan</h2>
+<p>Every plot and house is governed by DHA Multan transfer records; confirm the sector, dues and possession status through the DHA office before completing a transaction. Browse <a href="/properties/sale/multan/dha-multan">properties for sale in DHA Multan</a>, view <a href="/properties/rent/multan/dha-multan">houses for rent</a>, or inspect sectors on the <a href="/emap/multan/dha-multan">DHA Multan map</a>.</p>`,
   faqs: [
-    { q: 'Where is DHA Multan?', a: 'DHA Multan lies between Bosan Road and Mattital Road, near Bahauddin Zakariya University (BZU), on the north-west side of Multan.' },
-    { q: 'How big is DHA Multan?', a: 'DHA Multan is planned on about 9,000 acres. Phase 1 is divided into lettered sectors, and the Rumanza Golf Community, DHA Villas and the Southern Business District sit within it.' },
-    { q: 'Which sectors of DHA Multan have possession?', a: 'Possession has been given in Sectors A, H, M, N, Q, R and U, the DHA Villas and Rumanza. Sectors such as I, V and B1 are being completed — check with DHA Multan for the latest status of a sector.' },
-    { q: 'What plot sizes are available in DHA Multan?', a: 'Residential plots of 5, 8 and 10 marla and 1 and 2 kanal, commercial plots of 4 and 8 marla, and ready villas of 6, 9 and 12 marla.' },
-    { q: 'What is Rumanza in DHA Multan?', a: "Rumanza is DHA Multan's golf community, built around a signature golf course designed by Sir Nick Faldo, with a club house and a Pearl-Continental golf resort. Its plots are 12 marla, 1 kanal and 2 kanal." },
-    { q: 'How do I contact DHA Multan?', a: 'DHA Multan is on Muhammad Ali Jinnah Avenue, Sector H. Its helpline is 061-111-111-189 and its website is dhamultan.org.' },
+    { q: 'Where is DHA Multan located?', a: 'DHA Multan lies between Bosan Road and Mattital Road, near Bahauddin Zakariya University (BZU), on the north-western side of Multan.' },
+    { q: 'How big is DHA Multan?', a: 'DHA Multan covers approximately 9,000 acres across Phase 1 lettered sectors, Rumanza Golf Community, DHA Villas and the Southern Business District.' },
+    { q: 'Which sectors of DHA Multan have possession?', a: 'Possession has been granted in Sectors A, H, M, N, Q, R and U, DHA Villas and Rumanza, while additional sectors are progressing toward handover.' },
+    { q: 'What plot sizes are available in DHA Multan?', a: 'Residential plots of 5, 8 and 10 Marla and 1 and 2 Kanal, commercial plots of 4 and 8 Marla, and ready villas of 6, 9 and 12 Marla.' },
+    { q: 'What is Rumanza in DHA Multan?', a: 'Rumanza is a luxury golf community within DHA Multan featuring an 18-hole Sir Nick Faldo golf course, clubhouse, Pearl-Continental resort, and 12 Marla, 1 Kanal and 2 Kanal plots.' },
+    { q: 'How do I contact DHA Multan?', a: 'DHA Multan Head Office is at Muhammad Ali Jinnah Avenue, Sector H, Multan. Its official UAN helpline is 061-111-111-189.' },
   ],
-  metaTitle: 'DHA Multan — Sectors, Plot Sizes, Possession & Property for Sale',
+  metaTitle: 'DHA Multan: Sectors, Rumanza, Villas, Master Map & Prices',
   metaDescription:
-    'DHA Multan guide: location between Bosan and Mattital Road, sectors with possession, plot sizes, Rumanza golf community, villas and houses and plots for sale and rent.',
+    'Complete DHA Multan guide: possession sectors, Rumanza Golf Community, DHA Villas, plot sizes, interactive map, and houses & plots for sale and rent.',
 };
 
 async function run() {
