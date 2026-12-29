@@ -1,9 +1,14 @@
 import { Injectable, Logger, OnApplicationBootstrap } from '@nestjs/common';
+import { ModuleRef } from '@nestjs/core';
 import { InjectConnection, InjectModel } from '@nestjs/mongoose';
 import { Connection, Model } from 'mongoose';
+import * as fs from 'fs';
+import * as path from 'path';
 import { Package } from '@rent-ghar/db/schemas/package.schema';
 import { Page } from '@rent-ghar/db/schemas/page.schema';
 import { RevalidateService } from '../revalidate/revalidate.service';
+import { SocietyService } from '../area/society.service';
+import { MediaService } from '../media/media.service';
 import { PLAN_BENEFITS, STATIC_PAGES } from './setup-content';
 
 /*
@@ -29,6 +34,9 @@ import { PLAN_BENEFITS, STATIC_PAGES } from './setup-content';
  *                    the copyright line and default title, and the four
  *                    built-in Static Pages. Addresses (propertydealer.pk) and
  *                    URLs are left alone.
+ *   run-once:<name>  a folder data/run-once/<name>/ with a run.js: content
+ *                    that ships with a release, with its pictures. Run once
+ *                    on the server, then the folder deletes itself.
  */
 @Injectable()
 export class SetupService implements OnApplicationBootstrap {
@@ -39,6 +47,7 @@ export class SetupService implements OnApplicationBootstrap {
     @InjectModel(Package.name) private readonly packages: Model<Package>,
     @InjectModel(Page.name) private readonly pages: Model<Page>,
     private readonly revalidate: RevalidateService,
+    private readonly moduleRef: ModuleRef,
   ) {}
 
   onApplicationBootstrap() {
@@ -84,6 +93,39 @@ export class SetupService implements OnApplicationBootstrap {
     await this.job('plans-v3', () => this.plansV3());
     await this.job('plans-v4-profile', () => this.plansProfile());
     await this.job('plans-v5-limits', () => this.plansV5Limits());
+    await this.runOnce();
+  }
+
+  /**
+   * data/run-once/<name>/run.js — run once, then its folder is removed. Not on
+   * Windows: a developer's PC can be connected to the live database, and the
+   * pictures would be saved on that PC instead of the server.
+   */
+  private async runOnce() {
+    if (process.platform === 'win32') return;
+    const cwd = process.cwd();
+    const base = path.join(cwd.includes(path.join('apps', 'api')) ? path.join(cwd, '..', '..') : cwd, 'data', 'run-once');
+    if (!fs.existsSync(base)) return;
+    for (const name of fs.readdirSync(base).sort()) {
+      const dir = path.join(base, name);
+      const script = path.join(dir, 'run.js');
+      if (!fs.existsSync(script)) continue;
+      const id = `run-once:${name}`;
+      await this.job(id, async () =>
+        // eslint-disable-next-line @typescript-eslint/no-require-imports
+        require(script)({
+          dir,
+          connection: this.connection,
+          societies: this.moduleRef.get(SocietyService, { strict: false }),
+          media: this.moduleRef.get(MediaService, { strict: false }),
+          log: (m: string) => this.logger.log(m),
+        }),
+      );
+      // Only a finished job removes its folder; a failed one is tried again on the next start.
+      const row = await this.connection.collection('datamigrations').findOne({ _id: id as any });
+      if (row?.status === 'done') fs.rmSync(dir, { recursive: true, force: true });
+    }
+    if (!fs.readdirSync(base).length) fs.rmdirSync(base);
   }
 
   /**
